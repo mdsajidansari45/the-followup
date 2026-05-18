@@ -455,3 +455,413 @@ document.addEventListener("DOMContentLoaded", function() {
   if (isDark) themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
   console.log("The Followup - News Website Loaded");
 });
+
+// ═══════════════════════════════════════════════════════════════
+// THE FOLLOWUP — IMPROVED UI v3 (NEW FEATURES)
+// ═══════════════════════════════════════════════════════════════
+
+// ---------- SCROLL PROGRESS BAR ----------
+function updateProgressBar() {
+  var scrollTop = window.scrollY;
+  var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+  var progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+  var bar = document.getElementById("progressBar");
+  if (bar) bar.style.width = progress + "%";
+}
+window.addEventListener("scroll", updateProgressBar);
+
+// ---------- 3D CARD TILT EFFECT ----------
+function setupCardTilt() {
+  var cards = document.querySelectorAll(".news-card");
+  cards.forEach(function(card) {
+    card.addEventListener("mousemove", function(e) {
+      var rect = card.getBoundingClientRect();
+      var x = e.clientX - rect.left;
+      var y = e.clientY - rect.top;
+      var centerX = rect.width / 2;
+      var centerY = rect.height / 2;
+      var rotateX = (y - centerY) / 12;
+      var rotateY = (centerX - x) / 12;
+      card.style.transform =
+        "translateY(-8px) perspective(1000px) rotateX(" + rotateX + "deg) rotateY(" + rotateY + "deg) scale(1";
+      card.style.boxShadow =
+        (-rotateY * 0.5 + 5) + "px " + (rotateX * 0.5 + 10) + "px 40px rgba(0,0,0,0.15)";
+    });
+    card.addEventListener("mouseleave", function() {
+      card.style.transform = "";
+      card.style.boxShadow = "";
+    });
+  });
+}
+
+// ---------- STATS COUNTER ----------
+function animateCounters() {
+  var counters = document.querySelectorAll(".stat-number");
+  if (counters.length === 0) return;
+  if (!("IntersectionObserver" in window)) {
+    counters.forEach(function(c) {
+      c.textContent = c.getAttribute("data-target");
+    });
+    return;
+  }
+  var observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        var counter = entry.target;
+        var target = parseInt(counter.getAttribute("data-target"));
+        var duration = 2000;
+        var start = performance.now();
+        var suffix = target >= 1000 ? "+" : "";
+        function update(now) {
+          var elapsed = now - start;
+          var progress = Math.min(elapsed / duration, 1);
+          var eased = 1 - Math.pow(1 - progress, 3);
+          var current = Math.floor(eased * target);
+          if (target >= 1000) {
+            current = Math.floor(current / 1000);
+            counter.textContent = current + "K+";
+          } else {
+            counter.textContent = current + "+";
+          }
+          if (progress < 1) requestAnimationFrame(update);
+          else observer.unobserve(counter);
+        }
+        requestAnimationFrame(update);
+      }
+    });
+  }, { threshold: 0.5 });
+  counters.forEach(function(c) { observer.observe(c); });
+}
+
+// ---------- PARTICLES ----------
+function createParticles() {
+  var container = document.getElementById("particles");
+  if (!container || document.body.classList.contains("dark")) return;
+  for (var i = 0; i < 20; i++) {
+    var p = document.createElement("div");
+    p.className = "particle";
+    p.style.left = Math.random() * 100 + "%";
+    p.style.animationDuration = (Math.random() * 6 + 4) + "s";
+    p.style.animationDelay = Math.random() * 6 + "s";
+    p.style.width = p.style.height = (Math.random() * 4 + 2) + "px";
+    p.style.opacity = Math.random() * 0.4 + 0.1;
+    container.appendChild(p);
+  }
+}
+
+// ---------- BUTTON RIPPLE ----------
+function setupRipple() {
+  document.querySelectorAll(".load-more, .tab, .newsletter-form button").forEach(function(btn) {
+    btn.classList.add("ripple-btn");
+  });
+}
+
+// ---------- MOBILE DRAWER ----------
+function setupDrawer() {
+  var body = document.body;
+  var drawer = document.createElement("div");
+  drawer.className = "drawer-overlay";
+  drawer.id = "drawerOverlay";
+  body.appendChild(drawer);
+
+  var nav = document.createElement("nav");
+  nav.className = "drawer-nav";
+  nav.id = "drawerNav";
+  nav.innerHTML =
+    '<div class="drawer-header">' +
+      '<h3><i class="fas fa-newspaper" style="color:var(--primary);margin-right:8px;"></i> The Followup</h3>' +
+      '<button class="drawer-close" id="drawerClose"><i class="fas fa-times"></i></button>' +
+    '</div>' +
+    '<ul class="drawer-links">' +
+      '<li><a href="#" class="active" data-cat="all">Home</a></li>' +
+      '<li><a href="#" data-cat="world">World</a></li>' +
+      '<li><a href="#" data-cat="politics">Politics</a></li>' +
+      '<li><a href="#" data-cat="technology">Technology</a></li>' +
+      '<li><a href="#" data-cat="sports">Sports</a></li>' +
+      '<li><a href="#" data-cat="entertainment">Entertainment</a></li>' +
+      '<li><a href="#" data-cat="business">Business</a></li>' +
+      '<li><a href="#" data-cat="health">Health</a></li>' +
+      '<li><a href="#" data-cat="science">Science</a></li>' +
+      '<li><a href="#videos">Videos</a></li>' +
+      '<li><a href="#opinion">Opinion</a></li>' +
+    '</ul>';
+  body.appendChild(nav);
+
+  // Drawer open/close
+  document.getElementById("hamburger").addEventListener("click", function(e) {
+    e.stopPropagation();
+    document.getElementById("drawerNav").classList.toggle("open");
+    document.getElementById("drawerOverlay").classList.toggle("active");
+    document.getElementById("navLinks").classList.remove("open"); // hide old menu
+  });
+  document.getElementById("drawerClose").addEventListener("click", closeDrawer);
+  document.getElementById("drawerOverlay").addEventListener("click", closeDrawer);
+
+  function closeDrawer() {
+    document.getElementById("drawerNav").classList.remove("open");
+    document.getElementById("drawerOverlay").classList.remove("active");
+  }
+
+  // Drawer nav clicks — filter articles
+  document.querySelectorAll(".drawer-links a").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      e.preventDefault();
+      var cat = this.getAttribute("data-cat");
+      if (cat) filterByCategory(cat);
+      closeDrawer();
+      document.querySelectorAll(".drawer-links a").forEach(function(l) { l.classList.remove("active"); });
+      this.classList.add("active");
+      // Scroll to news
+      document.querySelector(".latest-news").scrollIntoView({ behavior: "smooth" });
+    });
+  });
+}
+
+// ---------- FLOATING SHARE ----------
+function setupFloatingShare() {
+  var bar = document.createElement("div");
+  bar.className = "floating-share";
+  bar.id = "floatingShare";
+  bar.innerHTML =
+    '<a href="#" onclick="shareArticle(\'facebook\')" title="Share on Facebook"><i class="fab fa-facebook-f"></i></a>' +
+    '<a href="#" onclick="shareArticle(\'twitter\')" title="Share on Twitter"><i class="fab fa-twitter"></i></a><a href="#" onclick="shareArticle(\'whatsapp\')" title="Share on WhatsApp"><i class="fab fa-whatsapp"></i></a>' +
+    '<a href="#" onclick="shareArticle(\'telegram\')" title="Share on Telegram"><i class="fab fa-telegram-plane"></i></a>';
+  document.body.appendChild(bar);
+
+  window.addEventListener("scroll", function() {
+    var hero = document.querySelector(".hero");
+    if (hero) {
+      var heroBottom = hero.getBoundingClientRect().bottom;
+      document.getElementById("floatingShare").classList.toggle("visible", heroBottom < 0);
+    }
+  });
+}
+
+// ---------- LAZY LOAD WITH BLUR ----------
+function setupLazyImages() {
+  if (!("IntersectionObserver" in window)) return;
+  var observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        var img = entry.target;
+        img.classList.add("loaded");
+        observer.unobserve(img);
+      }
+    });
+  }, { rootMargin: "100px" });
+
+  document.querySelectorAll(".news-card img, .hero-main img, .video-thumb img").forEach(function(img) {
+    img.classList.add("lazy-img");
+    observer.observe(img);
+    if (img.complete) img.classList.add("loaded");
+  });
+}
+
+// ---------- READ TIME PROGRESS IN MODAL ----------
+var origOpenArticle = openArticle;
+function openArticle(id) {
+  origOpenArticle(id);
+  var modalBody = document.getElementById("modalBody");
+  var progress = document.createElement("div");
+  progress.className = "modal-reading-progress";
+  modalBody.insertBefore(progress, modalBody.firstChild);
+}
+
+// ---------- SMOOTH SCROLL FOR INTERNAL LINKS ----------
+document.addEventListener("click", function(e) {
+  var link = e.target.closest('a[href^="#"]');
+  if (link) {
+    var target = document.querySelector(link.getAttribute("href"));
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: "smooth" });
+    }
+  }
+});
+
+// ---------- INJECT TILT ON NEWS CARDS ----------
+var origRenderNews = renderNews;
+function renderNews(articles, append) {
+  origRenderNews(articles, append);
+  setTimeout(setupCardTilt, 100);
+  setTimeout(setupLazyImages, 50);
+}
+
+// ---------- OVERRIDE INIT ----------
+var origInit = document.addEventListener;
+document.addEventListener("DOMContentLoaded", function() {
+  // Already handled - just add extras
+  setTimeout(function() {
+    createParticles();
+    setupRipple();
+    setupDrawer();
+    setupFloatingShare();
+    setupLazyImages();
+    animateCounters();
+    setupCardTilt();
+    updateProgressBar();
+  }, 200);
+});
+
+// ═══════════════════════════════════════════════════════════════
+// THE FOLLOWUP - IMPROVED UI v3 (NEW FEATURES)
+// ═══════════════════════════════════════════════════════════════
+
+// ---------- SCROLL PROGRESS BAR ----------
+window.addEventListener("scroll", function() {
+  var scrollTop = window.scrollY;
+  var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+  var bar = document.getElementById("progressBar");
+  if (bar) {
+    bar.style.width = (docHeight > 0 ? (scrollTop / docHeight) * 100 : 0) + "%";
+  }
+});
+
+// ---------- 3D CARD TILT ----------
+function setupCardTilt() {
+  document.querySelectorAll(".news-card").forEach(function(card) {
+    card.addEventListener("mousemove", function(e) {
+      var r = this.getBoundingClientRect();
+      var x = e.clientX - r.left, y = e.clientY - r.top;
+      var rotX = (y - r.height/2) / 12;
+      var rotY = (r.width/2 - x) / 12;
+      card.style.transform = "perspective(1000px) rotateX(" + rotX + "deg) rotateY(" + rotY + "deg) translateY(-8px)";
+      card.style.boxShadow = (-rotY*0.5+8) + "px " + (rotX*0.5+12) + "px 40px rgba(0,0,0,0.12)";
+    });
+    card.addEventListener("mouseleave", function() {
+      card.style.transform = "";
+      card.style.boxShadow = "";
+    });
+  });
+}
+
+// ---------- STATS COUNTER ----------
+function animateCounters() {
+  if (!("IntersectionObserver" in window)) return;
+  var observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(e) {
+      if (e.isIntersecting) {
+        var el = e.target;
+        var target = parseInt(el.getAttribute("data-target"));
+        var large = target >= 1000;
+        var duration = 2000, start = performance.now();
+        function tick(now) {
+          var p = Math.min((now - start) / duration, 1);
+          var val = Math.floor((1 - Math.pow(1 - p, 3)) * target);
+          el.textContent = large ? Math.floor(val/1000) + "K+" : val + "+";
+          if (p < 1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+        observer.unobserve(el);
+      }
+    });
+  }, { threshold: 0.5 });
+  document.querySelectorAll(".stat-number").forEach(function(c) { observer.observe(c); });
+}
+
+// ---------- PARTICLES ----------
+function createParticles() {
+  var c = document.getElementById("particles");
+  if (!c) return;
+  for (var i = 0; i < 15; i++) {
+    var p = document.createElement("div");
+    p.className = "particle";
+    p.style.cssText = "left:" + Math.random()*100 + "%;animation-duration:" + (Math.random()*6+4) + "s;animation-delay:" + Math.random()*6 + "s;width:" + (Math.random()*4+2) + "px;height:" + (Math.random()*4+2) + "px";
+    c.appendChild(p);
+  }
+}
+
+// ---------- MOBILE DRAWER ----------
+(function() {
+  var body = document.body;
+  var overlay = document.createElement("div");
+  overlay.className = "drawer-overlay"; overlay.id = "drawerOverlay";
+  body.appendChild(overlay);
+
+  var nav = document.createElement("nav");
+  nav.className = "drawer-nav"; nav.id = "drawerNav";
+  nav.innerHTML =
+    '<div class="drawer-header"><h3><i class="fas fa-newspaper" style="color:var(--primary);margin-right:8px;"></i> The Followup</h3><button class="drawer-close" id="drawerClose"><i class="fas fa-times"></i></button></div>' +
+    '<ul class="drawer-links">' +
+      '<li><a href="#" class="active" data-cat="all">Home</a></li>' +
+      '<li><a href="#" data-cat="world">World</a></li>' +
+      '<li><a href="#" data-cat="politics">Politics</a></li>' +
+      '<li><a href="#" data-cat="technology">Technology</a></li>' +
+      '<li><a href="#" data-cat="sports">Sports</a></li>' +
+      '<li><a href="#" data-cat="entertainment">Entertainment</a></li>' +
+      '<li><a href="#" data-cat="business">Business</a></li>' +
+      '<li><a href="#" data-cat="health">Health</a></li>' +
+      '<li><a href="#" data-cat="science">Science</a></li>' +
+      '<li><a href="#videos">Videos</a></li>' +
+      '<li><a href="#opinion">Opinion</a></li>' +
+    '</ul>';
+  body.appendChild(nav);
+
+  function closeDrawer() {
+    nav.classList.remove("open");
+    overlay.classList.remove("active");
+  }
+  document.getElementById("hamburger").addEventListener("click", function(e) {
+    e.stopPropagation();
+    nav.classList.toggle("open");
+    overlay.classList.toggle("active");
+  });
+  document.getElementById("drawerClose").addEventListener("click", closeDrawer);
+  overlay.addEventListener("click", closeDrawer);
+
+  document.querySelectorAll(".drawer-links a").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      e.preventDefault();
+      var cat = this.getAttribute("data-cat");
+      if (cat) { filterByCategory(cat); }
+      closeDrawer();
+      document.querySelectorAll(".drawer-links a").forEach(function(l) { l.classList.remove("active"); });
+      this.classList.add("active");
+      var newsSection = document.querySelector(".latest-news");
+      if (newsSection) newsSection.scrollIntoView({ behavior: "smooth" });
+    });
+  });
+})();
+
+// ---------- FLOATING SHARE SIDEBAR ----------
+(function() {
+  var bar = document.createElement("div");
+  bar.className = "floating-share"; bar.id = "floatingShare";
+  bar.innerHTML =
+    '<a href="#" onclick="shareArticle(\'facebook\')" title="Facebook"><i class="fab fa-facebook-f"></i></a>' +
+    '<a href="#" onclick="shareArticle(\'twitter\')" title="Twitter"><i class="fab fa-twitter"></i></a>' +
+    '<a href="#" onclick="shareArticle(\'whatsapp\')" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>' +
+    '<a href="#" onclick="shareArticle(\'telegram\')" title="Telegram"><i class="fab fa-telegram-plane"></i></a>';
+  document.body.appendChild(bar);
+
+  window.addEventListener("scroll", function() {
+    var hero = document.querySelector(".hero");
+    if (hero) {
+      bar.classList.toggle("visible", hero.getBoundingClientRect().bottom < 0);
+    }
+  });
+})();
+
+// ---------- SMOOTH SCROLL FOR ANCHOR LINKS ----------
+document.addEventListener("click", function(e) {
+  var link = e.target.closest("a[href^=\"#\"]:not([data-cat])");
+  if (link) {
+    var target = document.querySelector(link.getAttribute("href"));
+    if (target) { e.preventDefault(); target.scrollIntoView({ behavior: "smooth" }); }
+  }
+});
+
+// ---------- EXTRA INIT (runs after main init) ----------
+var mainInit = document.addEventListener;
+document.addEventListener("DOMContentLoaded", function() {
+  setTimeout(function() {
+    createParticles();
+    setupCardTilt();
+    animateCounters();
+    // Update tilt on new cards loaded
+    var origLoadMore = document.getElementById("loadMore").click;
+    document.getElementById("loadMore").addEventListener("click", function() {
+      setTimeout(setupCardTilt, 200);
+    });
+  }, 300);
+});
