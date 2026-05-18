@@ -182,6 +182,12 @@ function renderNews(articles, append) {
   }
   var btn = document.getElementById("loadMore");
   var left = articles.length - visibleCount;
+  if (articles.length === 0) {
+    grid.innerHTML = '<div class="no-results"><i class="fas fa-search-minus"></i><h3>No articles found</h3><p>Try a different search term or category.</p></div>';
+    btn.style.display = 'none';
+    return;
+  }
+  btn.style.display = '';
   if (left <= 0) {
     btn.innerHTML = '<i class="fas fa-check"></i> All articles loaded';
     btn.disabled = true;
@@ -403,9 +409,49 @@ document.addEventListener("keydown", function(e) {
   if (e.key === "Escape") closeModal();
 });
 
+// ---------- SCROLL REVEAL ----------
+function setupScrollReveal() {
+  var sections = document.querySelectorAll(".latest-news, .trending, .video-section, .opinion, .newsletter");
+  sections.forEach(function(el) {
+    el.classList.add("reveal");
+  });
+  if ("IntersectionObserver" in window) {
+    var observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -50px 0px" });
+    sections.forEach(function(el) { observer.observe(el); });
+  } else {
+    sections.forEach(function(el) { el.classList.add("visible"); });
+  }
+}
+
+// ---------- KEYBOARD SHORTCUT ----------
+document.addEventListener("keydown", function(e) {
+  // Ctrl/Cmd + K to focus search
+  if ((e.ctrlKey || e.metaKey) & e.key === "k") {
+    e.preventDefault();
+    document.getElementById("searchInput").focus();
+  }
+  // / to focus search
+  if (e.key === "/" && e.target.tagName !== "INPUT" & e.target.tagName !== "TEXTAREA") {
+    e.preventDefault();
+    document.getElementById("searchInput").focus();
+  }
+});
+
+// ---------- NEWS CARD IMAGE HOVER PARALLAX ----------
+// Handled purely by CSS transforms
+
 // ---------- INIT ----------
 document.addEventListener("DOMContentLoaded", function() {
   renderNews(currentArticles, false);
   renderTrending();
+  setupScrollReveal();
   if (isDark) themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+  console.log("The Followup - News Website Loaded");
 });
