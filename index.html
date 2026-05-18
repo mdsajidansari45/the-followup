@@ -13,6 +13,25 @@
 <body>
 
   <div class="progress-bar" id="progressBar"></div>
+  <!-- ═══════ SKELETON LOADING SCREEN ═══════ -->
+  <div class="skeleton-loader" id="skeletonLoader">
+    <div class="container">
+      <div class="skeleton-hero">
+        <div class="skeleton-block skeleton-main"></div>
+        <div class="skeleton-block skeleton-side">
+          <div class="sk-item"></div><div class="sk-item"></div><div class="sk-item"></div>
+        </div>
+      </div>
+      <div class="skeleton-section">
+        <div class="sk-title"></div>
+        <div class="sk-grid">
+          <div class="sk-card"></div><div class="sk-card"></div><div class="sk-card"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
 
   <!-- ═══════ BREAKING NEWS TICKER ═══════ -->
   <div class="breaking-bar" id="breakingBar">
@@ -47,6 +66,7 @@
         <a href="#" aria-label="Telegram"><i class="fab fa-telegram-plane"></i></a>
         <span class="sep">|</span>
         <span class="top-weather"><i class="fas fa-cloud-sun"></i> 28°C</span>
+        <span class="live-dot"><span class="live-dot"></span> LIVE</span>
       </div>
     </div>
   </div>
@@ -152,6 +172,8 @@
       </div>
     </div>
   </section>
+
+  <!-- ═══════ HERO DOTS ═══════ -->    <div class="hero-dots" id="heroDots"></div>
 
   <!-- ═══════ LATEST NEWS ═══════ -->
   <section class="latest-news">

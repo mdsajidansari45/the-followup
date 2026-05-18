@@ -865,3 +865,289 @@ document.addEventListener("DOMContentLoaded", function() {
     });
   }, 300);
 });
+
+// ═══════════════════════════════════════════════════════════════
+// THE FOLLOWUP — IMPROVED UI v4 (ADVANCED FEATURES)
+// ═══════════════════════════════════════════════════════════════
+
+// ---------- SKELETON LOADER ----------
+(function() {
+  var loader = document.getElementById("skeletonLoader");
+  if (loader) {
+    setTimeout(function() { loader.classList.add("fade-out"); }, 800);
+    setTimeout(function() { loader.style.display = "none"; }, 1300);
+  }
+})();
+
+// ---------- HERO CAROUSEL AUTO-ROTATE ----------
+(function() {
+  var heroMain = document.querySelector(".hero-main");
+  var heroImgs = [
+    {
+      img: "https://images.unsplash.com/photo-1504711434969-e33886168d6c?w=800&h=500&fit=crop",
+      tag: "World",
+      title: "Global Leaders Unite for Historic Climate Accord in Geneva",
+      summary: "190+ nations sign the most ambitious climate agreement in history.",
+      author: "Sarah Mitchell",
+      time: "2 hours ago",
+      views: "12.4K",
+      badge: "Exclusive",
+      id: 0
+    },
+    {
+      img: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=800&h=500&fit=crop",
+      tag: "Tech",
+      title: "Tech Stocks Surge as AI Industry Hits $2 Trillion Valuation",
+      summary: "AI companies reach unprecedented valuations driving global market optimism.",
+      author: "James Rodriguez",
+      time: "45 min ago",
+      views: "8.2K",
+      badge: "Trending",
+      id: 1
+    },
+    {
+      img: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=800&h=500&fit=crop",
+      tag: "Sports",
+      title: "Underdogs Clinch Championship in Dramatic Final",
+      summary: "In a stunning upset, the underdog team secured victory in the championship final.",
+      author: "Priya Sharma",
+      time: "1 hour ago",
+      views: "15.6K",
+      badge: "Breaking",
+      id: 2
+    },
+    {
+      img: "https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=800&h=500&fit=crop",
+      tag: "Health",
+      title: "Breakthrough Cancer Treatment Shows 90% Success Rate",
+      summary: "A revolutionary treatment offers hope to millions of patients worldwide.",
+      author: "David Kim",
+      time: "3 hours ago",
+      views: "20.1K",
+      badge: "Exclusive",
+      id: 3
+    }
+  ];
+
+  var dotsContainer = document.getElementById("heroDots");
+  var currentSlide = 0;
+  var slideInterval;
+  var totalSlides = heroImgs.length;
+
+  // Create dots
+  for (var i = 0; i < totalSlides; i++) {
+    var dot = document.createElement("button");
+    dot.className = "hero-dot" + (i === 0 ? " active" : "");
+    dot.setAttribute("data-index", i);
+    dot.addEventListener("click", function() {
+      var idx = parseInt(this.getAttribute("data-index"));
+      goToSlide(idx);
+      resetAutoSlide();
+    });
+    dotsContainer.appendChild(dot);
+  }
+
+  function goToSlide(index) {
+    currentSlide = index;
+    var slide = heroImgs[index];
+    var hero = document.querySelector(".hero-main");
+    var img = hero.querySelector(".hero-img");
+    var overlay = hero.querySelector(".hero-overlay");
+    var badge = hero.querySelector(".hero-badge");
+
+    // Fade out, swap, fade in
+    overlay.style.opacity = "0";
+    img.style.opacity = "0";
+    badge.style.opacity = "0";
+
+    setTimeout(function() {
+      img.src = slide.img;
+      img.alt = slide.title;
+      badge.textContent = slide.badge;
+      overlay.querySelector(".category-tag").textContent = slide.tag;
+      overlay.querySelector("h2").textContent = slide.title;
+      overlay.querySelector("p").textContent = slide.summary;
+      overlay.querySelector(".meta span:first-child").innerHTML = '<i class="fas fa-user"></i> ' + slide.author;
+      overlay.querySelector(".meta span:nth-child(2)").innerHTML = '<i class="fas fa-clock"></i> ' + slide.time;
+      overlay.querySelector(".meta span:last-child").innerHTML = '<i class="fas fa-eye"></i> ' + slide.views + ' views';
+
+      // Restore link
+      hero.onclick = function() { openArticle(slide.id); };
+
+      overlay.style.opacity = "1";
+      img.style.opacity = "1";
+      badge.style.opacity = "1";
+
+      // Update dots
+      dotsContainer.querySelectorAll(".hero-dot").forEach(function(d, idx) {
+        d.classList.toggle("active", idx === index);
+      });
+    }, 300);
+  }
+
+  function startAutoSlide() {
+    slideInterval = setInterval(function() {
+      goToSlide((currentSlide + 1) % totalSlides);
+    }, 5000);
+  }
+
+  function resetAutoSlide() {
+    clearInterval(slideInterval);
+    startAutoSlide();
+  }
+
+  // Hero overlay fade transition
+  var style = document.createElement("style");
+  style.textContent = ".hero-main .hero-img, .hero-boerlay, .hero-overlay, .hero-badge { transition: opacity 0.4s ease; }";
+  document.head.appendChild(style);
+
+  startAutoSlide();
+
+  // Pause on hover
+  heroMain.addEventListener("mouseenter", function() { clearInterval(slideInterval); });
+  heroMain.addEventListener("mouseleave", function() { startAutoSlide(); });
+})();
+
+// ---------- BOOKMARK FEATURE ----------
+(function() {
+  var bookmarks = JSON.parse(localStorage.getItem("tf_bookmarks") || "[]");
+
+  function saveBookmarks() {
+    localStorage.setItem("tf_bookmarks", JSON.stringify(bookmarks));
+  }
+
+  window.toggleBookmark = function(id) {
+    id = parseInt(id);
+    var idx = bookmarks.indexOf(id);
+    if (idx > -1) {
+      bookmarks.splice(idx, 1);
+      showToast("Removed from bookmarks");
+    } else {
+      bookmarks.push(id);
+      showToast("Added to bookmarks");
+    }
+    saveBookmarks();
+    updateBookmarkUI();
+  };
+
+  window.isBookmarked = function(id) {
+    return bookmarks.indexOf(parseInt(id)) > -1;
+  };
+
+  function updateBookmarkUI() {
+    document.querySelectorAll(".bookmark-btn").forEach(function(btn) {
+      var id = parseInt(btn.getAttribute("data-id"));
+      btn.classList.toggle("active", bookmarks.indexOf(id) > -1);
+      btn.innerHTML = bookmarks.indexOf(id) > -1 ? '<i class="fas fa-bookmark"></i>' : '<i class="far fa-bookmark"></i>';
+    });
+  }
+
+  // Hook into renderNews to add bookmark buttons
+  var origRender = renderNews;
+  renderNews = function(articles, append) {
+    origRender(articles, append);
+    // Add bookmark buttons to card meta
+    document.querySelectorAll(".news-card .card-body .card-meta").forEach(function(meta, idx) {
+      if (!meta.querySelector(".bookmark-btn")) {
+        var btn = document.createElement("button");
+        btn.className = "bookmark-btn";
+        var articleIdx = (append ? currentArticles.length - visibleCount + idx : idx);
+        var article = currentArticles[articleIdx];
+        if (article) {
+          btn.setAttribute("data-id", article.id);
+          btn.innerHTML = isBookmarked(article.id) ? '<i class="fas fa-bookmark"></i>' : '<i class="far fa-bookmark"></i>';
+          var articleId = article.id;
+          btn.addEventListener("click", function(e) {
+            e.stopPropagation();
+            toggleBookmark(articleId);
+          });
+          meta.appendChild(btn);
+        }
+      }
+    });
+  };
+})();
+
+// ---------- ANIMATED TAB TRANSITION ----------
+(function() {
+  var origFilter = filterByCategory;
+  filterByCategory = function(cat) {
+    origFilter(cat);
+    // Animate cards with stagger
+    var cards = document.querySelectorAll(".news-card");
+    cards.forEach(function(c, i) {
+      c.style.animation = "none";
+      c.offsetHeight; // reflow
+      c.style.animation = "fadeInUp 0.5s ease forwards";
+      c.style.animationDelay = (i * 0.06) + "s";
+    });
+  };
+})();
+
+// ---------- READING PROGRESS IN MODAL ----------
+(function() {
+  var origOpen = openArticle;
+  openArticle = function(id) {
+    origOpen(id);
+    var modalBody = document.getElementById("modalBody");
+    var progress = document.createElement("div");
+    progress.className = "modal-reading-progress";
+    modalBody.insertBefore(progress, modalBody.firstChild);
+
+    // Track scroll progress in modal
+    var modalContent = document.querySelector(".modal-content");
+    modalContent.addEventListener("scroll", function() {
+      var scrollTop = modalContent.scrollTop;
+      var scrollHeight = modalContent.scrollHeight - modalContent.clientHeight;
+      progress.style.width = scrollHeight > 0 ? ((scrollTop / scrollHeight) * 100) + "%" : "0%";
+    });
+  };
+})();
+
+// ---------- GRID HOVER EFFECT ----------
+// CSS handles the sibling fade on hover
+
+// ---------- LOAD MORE SMOOTH SCROLL ----------
+document.getElementById("loadMore").addEventListener("click", function() {
+  // Scroll smoothly to the first new card after a short delay
+  setTimeout(function() {
+    var cards = document.querySelectorAll(".news-card");
+    if (cards.length > 0) {
+      var last = cards[cards.length - 1];
+      last.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+  }, 200);
+});
+
+// ---------- TAB ANIMATED SLIDER ----------
+(function() {
+  var tabs = document.querySelectorAll(".tab");
+  var slider = document.createElement("div");
+  slider.className = "tab-slider";
+  document.querySelector(".cat-tabs").appendChild(slider);
+
+  function moveSlider(el) {
+    var rect = el.getBoundingClientRect();
+    var container = el.closest(".cat-tabs");
+    var cRect = container.getBoundingClientRect();
+    slider.style.width = rect.width + "px";
+    slider.style.transform = "translateX(" + (rect.left - cRect.left) + "px)";
+  }
+
+  var active = document.querySelector(".tab.active");
+  if (active) moveSlider(active);
+
+  tabs.forEach(function(t) {
+    t.addEventListener("click", function() {
+      moveSlider(this);
+    });
+  });
+})();
+
+// ═══════ INIT EXTENSION ═══════
+// Note: runs after main DOMContentLoaded
+document.addEventListener("DOMContentLoaded", function() {
+  setTimeout(function() {
+    updateBookmarkUI();
+  }, 500);
+});
