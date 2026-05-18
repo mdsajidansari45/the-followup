@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Followup — Latest News</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ═══════ BREAKING NEWS TICKER ═══════ -->
+  <div class="breaking-bar" id="breakingBar">
+    <div class="container breaking-inner">
+      <span class="breaking-label"><i class="fas fa-bolt"></i> BREAKING</span>
+      <div class="breaking-track-wrap">
+        <div class="breaking-track" id="breakingTrack">
+          <span>🔴 Earthquake of magnitude 6.2 hits Pacific region — no tsunami warning issued</span>
+          <span>📰 Global climate summit begins today in Geneva with 190+ nations attending</span>
+          <span>⚡ Stock markets surge as tech earnings exceed expectations for Q1</span>
+          <span>🏏 India win T20 series against Australia in thrilling final over finish</span>
+          <span>🚀 NASA announces new lunar mission scheduled for early next year</span>
+        </div>
+      </div>
+      <button class="breaking-close" onclick="closeBreaking()"><i class="fas fa-times"></i></button>
+    </div>
+  </div>
+
+  <!-- ═══════ TOP BAR ═══════ -->
+  <div class="top-bar">
+    <div class="container top-bar-inner">
+      <div class="top-left">
+        <span id="liveClock"></span>
+        <span class="sep">|</span>
+        <span id="liveDate"></span>
+      </div>
+      <div class="top-bar-right">
+        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        <a href="#" aria-label="Telegram"><i class="fab fa-telegram-plane"></i></a>
+        <span class="sep">|</span>
+        <span class="top-weather"><i class="fas fa-cloud-sun"></i> 28°C</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════ HEADER ═══════ -->
+  <header class="header">
+    <div class="container header-inner">
+      <div class="logo">
+        <span class="logo-icon"><i class="fas fa-newspaper"></i></span>
+        <div>
+          <h1>The Followup</h1>
+          <p class="tagline">Your daily dose of truth</p>
+        </div>
+      </div>
+      <div class="header-ad">
+        <span>📢 Ad Space — Reach Millions</span>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Menu"><i class="fas fa-bars"></i></button>
+</div>
+    </div>
+
+  <!-- ═══════ NAVBAR ═══════ -->
+  <nav class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <ul class="nav-links" id="navLinks">
+        <li class="active" data-cat="all"><a href="#">Home</a></li>
+        <li data-cat="world"><a href="#">World</a></li>
+        <li data-cat="politics"><a href="#">Politics</a></li>
+        <li data-cat="technology"><a href="#">Technology</a></li>
+        <li data-cat="sports"><a href="#">Sports</a></li>
+        <li data-cat="entertainment"><a href="#">Entertainment</a></li>
+        <li data-cat="business"><a href="#">Business</a></li>
+        <li data-cat="health"><a href="#">Health</a></li>
+        <li data-cat="science"><a href="#">Science</a></li>
+        <li><a href="#opinion">Opinion</a></li>
+        <li><a href="#videos">Videos</a></li>
+      </ul>
+      <div class="nav-right">
+        <div class="search-box">
+          <input type="text" id="searchInput" placeholder="Search news..." />
+          <button id="searchBtn" aria-label="Search"><i class="fas fa-search"></i></button>
+        </div>
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+          <i class="fas fa-moon"></i>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ═══════ HERO SECTION ═══════ -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-main" onclick="openArticle(0)">
+        <div class="hero-badge">Exclusive</div>
+        <img src="https://images.unsplash.com/photo-1504711434969-e33886168d6c?w=800&h=500&fit=crop" alt="Hero news"alt="Global summit" class="hero-img" />
+        <div class="hero-overlay">
+          <span class="category-tag world">World</span>
+          <h2>Global Leaders Unite for Historic Climate Accord Signing in Geneva</h2>
+          <p>The largest climate agreement in history sees unprecedented cooperation between major economies to tackle global warming.</p>
+          <div class="meta">
+            <span><i class="fas fa-user"></i> Sarah Mitchell</span>
+            <span><i class="fas fa-clock"></i> 2 hours ago</span>
+            <span><i class="fas fa-eye"></i> 12.4K views</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-side">
+        <div class="hero-sub" onclick="openArticle(1)">
+          <img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=120&h=80&fit=crop" alt="Stock market" />
+          <div>
+            <h4>Tech Stocks Surge as AI Industry Hits $2 Trillion Valuation</h4>
+            <span class="time">45 min ago</span>
+          </div>
+        </div>
+        <div class="hero-sub" onclick="openArticle(2)">
+          <img src="https://images.unsplash.com/photo-1461896836934-bd45ba8fcf9b?w=120&h=80&fit=crop" alt="Sports" />
+          <div>
+            <h4>Championship Final: Underdogs Clinch Title in Dramatic Penalty Shootout</h4>
+            <span class="time">1 hour ago</span>
+          </div>
+        </div>
+        <div class="hero-sub" onclick="openArticle(3)">
+          <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=120&h=80&fit=crop" alt="Cancer research" />
+          <div>
+            <h4>Breakthrough Cancer Treatment Shows 90% Success Rate in Trials</h4>
+            <span class="time">3 hours ago</span>
+          </div>
+        </div>
+        <div class="hero-sub" onclick="openArticle(4)">
+          <img src="https://images.unsplash.com/photo-1566837945700-30057527ade0?w=120&h=80&fit=crop" alt="Ancient city" />
+          <div>
+            <h4>Ancient City Discovery Rewrites History of Civilization</h4>
+            <span class="time">5 hours ago</span>
+          </div>
+        </div>
+        <div class="hero-sub" onclick="openArticle(5)">
+          <img src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=120&h=80&fit=crop" alt="Quantum computer" />
+          <div>
+            <h4>Revolutionary Quantum Computer Breaks All Processing Records</h4>
+            <span class="time">6 hours ago</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ LATEST NEWS ═══════ -->
+  <section class="latest-news">
+    <div class="container">
+      <div class="section-header">
+        <h2><i class="fas fa-newspaper"></i> Latest News</h2>
+        <div class="cat-tabs" id="catTabs">
+          <button class="tab active" data-cat="all">All</button>
+          <button class="tab" data-cat="world">World</button>
+          <button class="tab" data-cat="technology">Tech</button>
+          <button class="tab" data-cat="sports">Sports</button>
+          <button class="tab" data-cat="entertainment">Entertainment</button>
+          <button class="tab" data-cat="business">Business</button>
+          <button class="tab" data-cat="health">Health</button>
+          <button class="tab" data-cat="science">Science</button>
+          <button class="tab" data-cat="politics">Politics</button>
+        </div>
+      </div>
+      <div class="news-grid" id="newsGrid"></div>
+      <div class="load-more-wrap">
+        <button class="load-more" id="loadMore"><i class="fas fa-sync-alt"></i> Load More Articles</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ TRENDING ═══════ -->
+  <section class="trending">
+    <div class="container">
+      <div class="section-header">
+        <h2><i class="fas fa-fire"></i> Trending Now</h2>
+      </div>
+      <div class="trending-grid" id="trendingGrid"></div>
+    </div>
+  </section>
+
+  <!-- ═══════ VIDEOS ═══════ -->
+  <section class="video-section" id="videos">
+    <div class="container">
+      <div class="section-header">
+        <h2><i class="fas fa-video"></i> Featured Videos</h2>
+      </div>
+      <div class="video-grid">
+        <div class="video-card">
+          <div class="video-thumb">
+            <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=400&h=250&fit=crop" alt="Data center" />
+            <button class="play-btn"><i class="fas fa-play"></i></button>
+            <span class="duration">12:34</span>
+          </div>
+          <h4>Inside the World's Largest AI Data Center</h4>
+          <span class="time">2 days ago</span>
+        </div>
+        <div class="video-card">
+          <div class="video-thumb">
+            <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=400&h=250&fit=crop" alt="Mars" />
+            <button class="play-btn"><i class="fas fa-play"></i></button>
+            <span class="duration">08:21</span>
+          </div>
+          <h4>Exclusive Interview: Space Agency Director on Mars Mission</h4>
+          <span class="time">3 days ago</span>
+        </div>
+        <div class="video-card">
+          <div class="video-thumb">
+            <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=400&h=250&fit=crop" alt="Esports" />
+            <button class="play-btn"><i class="fas fa-play"></i></button>
+            <span class="duration">15:07</span>
+          </div>
+          <h4>Documentary: The Rise of Esports — A Billion Dollar Industry</h4>
+          <span class="time">5 days ago</span>
+        </div>
+        <div class="video-card">
+          <div class="video-thumb">
+            <img src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=400&h=250&fit=crop" alt="City" />
+            <button class="play-btn"><i class="fas fa-play"></i></button>
+            <span class="duration">06:55</span>
+          </div>
+          <h4>Stunning Drone Footage of World's Most Beautiful Cities</h4>
+          <span class="time">1 week ago</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ OPINION ═══════ -->
+  <section class="opinion" id="opinion">
+    <div class="container">
+      <div class="section-header">
+        <h2><i class="fas fa-pen-fancy"></i> Opinions</h2>
+      </div>
+      <div class="opinion-grid">
+        <div class="opinion-card">
+          <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=60&h=60&fit=crop&crop=face" alt="Rajesh" class="opinion-avatar" />
+          <h4>"Why Journalism Matters More Than Ever in the Age of AI"</h4>
+          <p class="author-name">by Rajesh Kumar</p>
+          <p class="opinion-excerpt">As algorithms shape what we see, the role of ethical journalism becomes our last defense against misinformation.</p>
+          <a href="#" class="read-more">Read Full Opinion →</a>
+        </div>
+        <div class="opinion-card">
+          <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=60&h=60&fit=crop&crop=face" alt="Emily" class="opinion-avatar" />
+          <h4>"Clean Energy Transition: Are We Moving Fast Enough?"</h4>
+          <p class="author-name">by Dr. Emily Watson</p>
+          <p class="opinion-excerpt">Despite global promises, emissions continue to rise. Here's what real change actually looks like.</p>
+          <a href="#" class="read-more">Read Full Opinion →</a>
+        </div>
+        <div class="opinion-card">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=60&h=60&fit=crop&crop=face" alt="Michael" class="opinion-avatar" />
+          <h4>"The Future of Work: Remote, Hybrid, or Something Else?"</h4>
+          <p class="author-name">by Michael Chen</p>
+          <p class="opinion-excerpt">Three years after the pandemic, companies and workers are still figuring out where productivity lives.</p>
+          <a href="#" class="read-more">Read Full Opinion →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ NEWSLETTER ═══════ -->
+  <section class="newsletter">
+    <div class="container newsletter-inner">
+      <div>
+        <h3><i class="fas fa-envelope-open-text"></i> Subscribe to The Followup</h3>
+        <p>Get breaking news delivered straight to your inbox. No spam, ever.</p>
+      </div>
+      <form class="newsletter-form" id="newsletterForm">
+        <input type="email" id="newsletterEmail" placeholder="Enter your email address" required />
+        <button type="submit">Subscribe <i class="fas fa-arrow-right"></i></button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ═══════ FOOTER ═══════ -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="logo footer-logo">
+          <span class="logo-icon"><i class="fas fa-newspaper"></i></span>
+          <h3>The Followup</h3>
+        </div>
+        <p>Your daily dose of truth. We bring you the stories that matter, from around the world and across every beat.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          <a href="#" aria-label="Telegram"><i class="fab fa-telegram-plane"></i></a>
+        </div>
+      </div>
+      <div>
+        <h4>Categories</h4>
+        <ul>
+          <li><a href="#">World News</a></li>
+          <li><a href="#">Politics</a></li>
+          <li><a href="#">Technology</a></li>
+          <li><a href="#">Sports</a></li>
+          <li><a href="#">Entertainment</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Contact</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Advertise</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul class="contact-list">
+          <li><i class="fas fa-map-marker-alt"></i> Media City, Dubai</li>
+          <li><i class="fas fa-phone"></i> +971 4 123 4567</li>
+          <li><i class="fas fa-envelope"></i> hello@thefollowup.com</li>
+          <li><i class="fas fa-clock"></i> 24/7 News Desk</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <p>&copy; 2026 The Followup. All rights reserved. | Powered by Truth</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ═══════ ARTICLE MODAL ═══════ -->
+  <div class="modal-overlay" id="articleModal">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal()" aria-label="Close"><i class="fas fa-times"></i></button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- ═══════ BACK TO TOP ═══════ -->
+  <button class="back-to-top" id="backToTop" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
+
+  <!-- ═══════ TOAST ═══════ -->
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
